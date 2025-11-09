@@ -1,0 +1,27 @@
+#include <stdio.h>
+#include <string.h>
+void recursiveReverse(char str[], int start, int end) {
+    if (start >= end) {
+        return;
+    }
+    char temp = str[start];
+    str[start] = str[end];
+    str[end] = temp;
+    recursiveReverse(str, start + 1, end - 1);
+}
+void reverseString(char str[]) {
+    int length = strlen(str);
+    recursiveReverse(str, 0, length - 1);
+}
+int main() {
+    char text1[] = "Recursion";
+    char text2[] = "Programming";
+    printf("Original String 1: %s\n", text1);
+    reverseString(text1);
+    printf("Reversed String 1: %s\n", text1); 
+  printf("\n");
+    printf("Original String 2: %s\n", text2);
+    reverseString(text2);
+    printf("Reversed String 2: %s\n", text2); 
+       return 0;
+}
